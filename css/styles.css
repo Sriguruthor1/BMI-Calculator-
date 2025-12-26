@@ -1,0 +1,380 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    color: #fff;
+    min-height: 100vh;
+    padding: 20px;
+    transition: all 0.5s ease;
+}
+
+body.light-mode {
+    background: linear-gradient(135deg, #e0eafc, #cfdef3, #b8d8ff);
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    padding: 30px 0;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(100, 200, 255, 0.7);
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #5563de, #ffbe0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073; }
+    to { text-shadow: 0 0 20px #fff, 0 0 30px #ff4da6, 0 0 40px #ff4da6, 0 0 50px #ff4da6; }
+}
+
+.mode-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.mode-toggle:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.nav-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.nav-btn {
+    padding: 40px 30px;
+    border: none;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: left;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-btn:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(78, 205, 196, 0.4);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.nav-btn h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: #4ecdc4;
+}
+
+.nav-btn p {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+.nav-btn .features {
+    list-style: none;
+    padding: 0;
+}
+
+.nav-btn .features li {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.nav-btn .features li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #4ecdc4;
+    font-weight: bold;
+}
+
+.light-mode .nav-btn {
+    background: rgba(255, 255, 255, 0.8);
+    color: #333;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.light-mode .nav-btn h3 {
+    color: #0f3460;
+}
+
+.light-mode .nav-btn p {
+    color: #333;
+}
+
+.light-mode .nav-btn .features li {
+    color: #333;
+}
+
+.check-btn {
+    width: 100%;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+.check-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(78, 205, 196, 0.4);
+}
+
+.calculator-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    z-index: 1000;
+    padding: 20px;
+    overflow-y: auto;
+    color: white;
+}
+
+.light-mode .calculator-page {
+    background: linear-gradient(135deg, #e0eafc, #cfdef3, #b8d8ff);
+    color: #333;
+}
+
+.back-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.light-mode .back-btn {
+    background: rgba(0, 0, 0, 0.2);
+    color: #333;
+}
+
+.calculator-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.calc-card h2 {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    color: #4ecdc4;
+    text-align: center;
+}
+
+.calc-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 20px;
+}
+
+.light-mode .calc-card {
+    background: rgba(255, 255, 255, 0.8);
+    color: #333;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.light-mode .calc-card h2 {
+    color: #0f3460;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-size: 1rem;
+}
+
+.input-group select option {
+    background: #2c3e50;
+    color: white;
+}
+
+.light-mode .input-group input, .light-mode .input-group select {
+    background: rgba(0, 0, 0, 0.1);
+    color: #333;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.light-mode .result {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.bmi-result {
+    background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+}
+
+.calorie-result {
+    background: linear-gradient(45deg, #a1c4fd, #c2e9fb);
+}
+
+.protein-result {
+    background: linear-gradient(45deg, #84fab0, #8fd3f4);
+}
+
+.calculate-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+.calculate-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(78, 205, 196, 0.7);
+}
+
+.reset-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #6c757d;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.reset-btn:hover {
+    background: #5a6268;
+    transform: scale(1.02);
+}
+
+.bmi-underweight { 
+    color: #17a2b8;
+    background: rgba(23, 162, 184, 0.1);
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.bmi-normal { 
+    color: #28a745;
+    background: rgba(40, 167, 69, 0.1);
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.bmi-overweight { 
+    color: #ff6600;
+    background: rgba(255, 102, 0, 0.1);
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.bmi-obese { 
+    color: #dc3545;
+    background: rgba(220, 53, 69, 0.1);
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 768px) {
+    .nav-buttons {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    .nav-btn {
+        min-height: 180px;
+        padding: 30px 20px;
+    }
+}
